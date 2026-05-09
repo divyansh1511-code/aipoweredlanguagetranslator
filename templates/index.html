@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinguaAI — Universal Translator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+</div>
+
+<div class="app-wrapper">
+    <header class="header">
+        <div class="logo">
+            <span class="logo-icon">🌐</span>
+            <span class="logo-text">Lingua<strong>AI</strong></span>
+        </div>
+        <p class="tagline">Speak every language. Instantly.</p>
+    </header>
+
+    <main class="translator-card">
+
+        <!-- Language Selector Row -->
+        <div class="lang-row">
+            <div class="lang-block source-block">
+                <span class="lang-label">Source</span>
+                <div class="lang-badge">Auto-detect</div>
+            </div>
+            <div class="swap-arrow">⇄</div>
+            <div class="lang-block target-block">
+                <span class="lang-label">Translate to</span>
+                <div class="select-wrapper">
+                    <select name="language" id="targetLang" form="translateForm">
+                        <optgroup label="🌐 Common">
+                            <option value="English">🇬🇧 English</option>
+                        </optgroup>
+                        <optgroup label="🌏 Asian Languages">
+                            <option value="Hindi">🇮🇳 Hindi</option>
+                            <option value="Bengali">🇧🇩 Bengali</option>
+                            <option value="Tamil">🇮🇳 Tamil</option>
+                            <option value="Telugu">🇮🇳 Telugu</option>
+                            <option value="Marathi">🇮🇳 Marathi</option>
+                            <option value="Urdu">🇵🇰 Urdu</option>
+                            <option value="Japanese">🇯🇵 Japanese</option>
+                            <option value="Chinese Simplified">🇨🇳 Chinese (Simplified)</option>
+                            <option value="Chinese Traditional">🇹🇼 Chinese (Traditional)</option>
+                            <option value="Korean">🇰🇷 Korean</option>
+                            <option value="Thai">🇹🇭 Thai</option>
+                            <option value="Vietnamese">🇻🇳 Vietnamese</option>
+                            <option value="Indonesian">🇮🇩 Indonesian</option>
+                            <option value="Malay">🇲🇾 Malay</option>
+                        </optgroup>
+                        <optgroup label="🌍 European Languages">
+                            <option value="French">🇫🇷 French</option>
+                            <option value="German">🇩🇪 German</option>
+                            <option value="Spanish">🇪🇸 Spanish</option>
+                            <option value="Italian">🇮🇹 Italian</option>
+                            <option value="Portuguese">🇵🇹 Portuguese</option>
+                            <option value="Dutch">🇳🇱 Dutch</option>
+                            <option value="Polish">🇵🇱 Polish</option>
+                            <option value="Russian">🇷🇺 Russian</option>
+                            <option value="Ukrainian">🇺🇦 Ukrainian</option>
+                            <option value="Swedish">🇸🇪 Swedish</option>
+                            <option value="Norwegian">🇳🇴 Norwegian</option>
+                            <option value="Danish">🇩🇰 Danish</option>
+                            <option value="Finnish">🇫🇮 Finnish</option>
+                            <option value="Greek">🇬🇷 Greek</option>
+                            <option value="Czech">🇨🇿 Czech</option>
+                            <option value="Romanian">🇷🇴 Romanian</option>
+                            <option value="Hungarian">🇭🇺 Hungarian</option>
+                            <option value="Turkish">🇹🇷 Turkish</option>
+                        </optgroup>
+                        <optgroup label="🌎 Middle East & Africa">
+                            <option value="Arabic">🇸🇦 Arabic</option>
+                            <option value="Persian">🇮🇷 Persian (Farsi)</option>
+                            <option value="Hebrew">🇮🇱 Hebrew</option>
+                            <option value="Swahili">🇰🇪 Swahili</option>
+                            <option value="Amharic">🇪🇹 Amharic</option>
+                        </optgroup>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Translation Panels -->
+        <form method="POST" id="translateForm">
+            <div class="panels">
+
+                <!-- Input Panel -->
+                <div class="panel input-panel">
+                    <div class="panel-toolbar">
+                        <span class="char-count" id="charCount">0 / 5000</span>
+                        <div class="toolbar-actions">
+                            <button type="button" class="tool-btn" id="micBtn" title="Voice Input">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                                    <line x1="12" y1="19" x2="12" y2="23"/>
+                                    <line x1="8" y1="23" x2="16" y2="23"/>
+                                </svg>
+                                <span class="mic-label">Speak</span>
+                            </button>
+                            <button type="button" class="tool-btn" id="clearBtn" title="Clear">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="18" y1="6" x2="6" y2="18"/>
+                                    <line x1="6" y1="6" x2="18" y2="18"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <textarea
+                        name="text"
+                        id="inputText"
+                        placeholder="Type or speak your text here..."
+                        maxlength="5000"
+                        required
+                    >{{ request.form.get('text', '') }}</textarea>
+                    <div class="mic-status" id="micStatus"></div>
+                </div>
+
+                <!-- Divider -->
+                <div class="panel-divider">
+                    <button type="submit" class="translate-btn" id="translateBtn">
+                        <span class="btn-icon">✦</span>
+                        <span class="btn-text">Translate</span>
+                        <span class="btn-arrow">→</span>
+                    </button>
+                </div>
+
+                <!-- Output Panel -->
+                <div class="panel output-panel {% if output %}has-output{% endif %}">
+                    <div class="panel-toolbar">
+                        <span class="output-lang-badge" id="outputLangBadge">
+                            {{ request.form.get('language', 'Translation') if output else 'Translation' }}
+                        </span>
+                        <div class="toolbar-actions">
+                            {% if output %}
+                            <button type="button" class="tool-btn" id="speakBtn" title="Listen">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+                                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                                </svg>
+                                <span>Listen</span>
+                            </button>
+                            <button type="button" class="tool-btn" id="copyBtn" title="Copy">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                                </svg>
+                            </button>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="output-content" id="outputContent">
+                        {% if output %}
+                            <p class="translated-text" id="translatedText">{{ output }}</p>
+                        {% else %}
+                            <div class="output-placeholder">
+                                <div class="placeholder-icon">✦</div>
+                                <p>Your translation will appear here</p>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </form>
+
+        <!-- Bottom Bar -->
+        <div class="bottom-bar">
+            <div class="stats">
+                <span class="stat">⚡ Powered by NLLB-200</span>
+                <span class="stat-divider">·</span>
+                <span class="stat">🗄️ MongoDB history</span>
+                <span class="stat-divider">·</span>
+                <span class="stat">🌍 35+ languages</span>
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ─── Character Counter ───────────────────────────────────────────
+const inputText = document.getElementById('inputText');
+const charCount = document.getElementById('charCount');
+
+function updateCharCount() {
+    const len = inputText.value.length;
+    charCount.textContent = `${len} / 5000`;
+    charCount.style.color = len > 4500 ? '#ff6b6b' : '';
+}
+inputText.addEventListener('input', updateCharCount);
+updateCharCount();
+
+// ─── Clear Button ─────────────────────────────────────────────────
+document.getElementById('clearBtn').addEventListener('click', () => {
+    inputText.value = '';
+    updateCharCount();
+    inputText.focus();
+});
+
+// ─── Copy Button ─────────────────────────────────────────────────
+const copyBtn = document.getElementById('copyBtn');
+if (copyBtn) {
+    copyBtn.addEventListener('click', () => {
+        const text = document.getElementById('translatedText')?.textContent;
+        if (text) {
+            navigator.clipboard.writeText(text).then(() => showToast('✓ Copied to clipboard!'));
+        }
+    });
+}
+
+// ─── Toast Notification ───────────────────────────────────────────
+function showToast(message) {
+    const toast = document.getElementById('toast');
+    toast.textContent = message;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2500);
+}
+
+// ─── Speech to Text (Mic Input) ──────────────────────────────────
+const micBtn = document.getElementById('micBtn');
+const micStatus = document.getElementById('micStatus');
+let recognition = null;
+let isListening = false;
+
+if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    recognition = new SpeechRecognition();
+    recognition.continuous = false;
+    recognition.interimResults = true;
+    recognition.lang = 'en-US';
+
+    recognition.onstart = () => {
+        isListening = true;
+        micBtn.classList.add('listening');
+        micStatus.textContent = '🔴 Listening... speak now';
+        micStatus.classList.add('active');
+    };
+
+    recognition.onresult = (event) => {
+        let interim = '';
+        let final = '';
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+            if (event.results[i].isFinal) {
+                final += event.results[i][0].transcript;
+            } else {
+                interim += event.results[i][0].transcript;
+            }
+        }
+        inputText.value = final || interim;
+        updateCharCount();
+    };
+
+    recognition.onend = () => {
+        isListening = false;
+        micBtn.classList.remove('listening');
+        micStatus.textContent = '';
+        micStatus.classList.remove('active');
+    };
+
+    recognition.onerror = (e) => {
+        micBtn.classList.remove('listening');
+        micStatus.textContent = '';
+        isListening = false;
+        showToast('⚠️ Microphone error: ' + e.error);
+    };
+
+    micBtn.addEventListener('click', () => {
+        if (isListening) {
+            recognition.stop();
+        } else {
+            recognition.start();
+        }
+    });
+} else {
+    micBtn.style.opacity = '0.4';
+    micBtn.title = 'Speech recognition not supported in this browser';
+    micBtn.disabled = true;
+}
+
+// ─── Text to Speech (Listen) ─────────────────────────────────────
+const speakBtn = document.getElementById('speakBtn');
+const langVoiceMap = {
+    'English': 'en-US',
+    'Hindi': 'hi-IN', 'Bengali': 'bn-BD', 'Tamil': 'ta-IN', 'Telugu': 'te-IN',
+    'Marathi': 'mr-IN', 'Urdu': 'ur-PK', 'Japanese': 'ja-JP',
+    'Chinese Simplified': 'zh-CN', 'Chinese Traditional': 'zh-TW',
+    'Korean': 'ko-KR', 'Thai': 'th-TH', 'Vietnamese': 'vi-VN',
+    'Indonesian': 'id-ID', 'Malay': 'ms-MY', 'French': 'fr-FR',
+    'German': 'de-DE', 'Spanish': 'es-ES', 'Italian': 'it-IT',
+    'Portuguese': 'pt-PT', 'Dutch': 'nl-NL', 'Polish': 'pl-PL',
+    'Russian': 'ru-RU', 'Ukrainian': 'uk-UA', 'Swedish': 'sv-SE',
+    'Norwegian': 'nb-NO', 'Danish': 'da-DK', 'Finnish': 'fi-FI',
+    'Greek': 'el-GR', 'Czech': 'cs-CZ', 'Romanian': 'ro-RO',
+    'Hungarian': 'hu-HU', 'Turkish': 'tr-TR', 'Arabic': 'ar-SA',
+    'Persian': 'fa-IR', 'Hebrew': 'he-IL', 'Swahili': 'sw-KE', 'Amharic': 'am-ET'
+};
+
+if (speakBtn) {
+    let isSpeaking = false;
+    speakBtn.addEventListener('click', () => {
+        if (isSpeaking) {
+            speechSynthesis.cancel();
+            isSpeaking = false;
+            speakBtn.classList.remove('speaking');
+            return;
+        }
+        const text = document.getElementById('translatedText')?.textContent?.trim();
+        const lang = document.getElementById('targetLang')?.value;
+        if (!text) return;
+
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = langVoiceMap[lang] || 'en-US';
+        utterance.rate = 0.9;
+        utterance.pitch = 1;
+
+        utterance.onstart = () => {
+            isSpeaking = true;
+            speakBtn.classList.add('speaking');
+        };
+        utterance.onend = () => {
+            isSpeaking = false;
+            speakBtn.classList.remove('speaking');
+        };
+        utterance.onerror = () => {
+            isSpeaking = false;
+            speakBtn.classList.remove('speaking');
+            showToast('⚠️ Speech not available for this language');
+        };
+
+        speechSynthesis.speak(utterance);
+    });
+}
+
+// ─── Loading State on Submit ──────────────────────────────────────
+document.getElementById('translateForm').addEventListener('submit', () => {
+    const btn = document.getElementById('translateBtn');
+    btn.classList.add('loading');
+    btn.querySelector('.btn-text').textContent = 'Translating';
+});
+
+// ─── Auto-scroll to output if result exists ───────────────────────
+{% if output %}
+document.querySelector('.output-panel')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+{% endif %}
+</script>
+</body>
+</html>
